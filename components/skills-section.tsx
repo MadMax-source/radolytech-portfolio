@@ -1,8 +1,8 @@
-"use client"
+'use client';
 
-import { Reveal } from "@/components/reveal"
-import { SectionHeading } from "@/components/section-heading"
-import { skillGroups } from "@/lib/data"
+import { Reveal } from '@/components/reveal';
+import { SectionHeading } from '@/components/section-heading';
+import { skillGroups } from '@/lib/data';
 
 export function SkillsSection() {
   return (
@@ -14,13 +14,11 @@ export function SkillsSection() {
           subtitle="A toolbox built over years of shipping products across the stack."
         />
 
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {skillGroups.map((group, i) => (
             <Reveal key={group.title} delay={i * 0.08}>
               <div className="flex h-full flex-col gap-4 rounded-2xl border border-border bg-card/40 p-6 backdrop-blur">
-                <h3 className="font-mono text-sm text-primary">
-                  {group.title}
-                </h3>
+                <h3 className="font-mono text-sm text-primary">{group.title}</h3>
                 <ul className="flex flex-col gap-2">
                   {group.skills.map((skill) => (
                     <li
@@ -38,5 +36,5 @@ export function SkillsSection() {
         </div>
       </div>
     </section>
-  )
+  );
 }

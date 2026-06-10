@@ -362,20 +362,83 @@ export type SkillGroup = {
 
 export const skillGroups: SkillGroup[] = [
   {
-    title: 'Frontend',
-    skills: ['React', 'Next.js', 'TypeScript', 'Tailwind CSS', 'Framer Motion', 'Three.js'],
+    title: 'Web Development',
+    skills: [
+      'HTML',
+      'CSS',
+      'JavaScript',
+      'TypeScript',
+      'React',
+      'Next.js',
+      'Tailwind CSS',
+      'Framer Motion',
+    ],
   },
+
   {
-    title: 'Backend',
-    skills: ['Node.js', 'Python', 'GraphQL', 'REST', 'PostgreSQL', 'Redis'],
+    title: 'Backend Development',
+    skills: [
+      'Node.js',
+      'Express.js',
+      'Python',
+      'Flask',
+      'MongoDB',
+      'PostgreSQL',
+      'REST API',
+      'JWT Authentication',
+    ],
   },
+
   {
-    title: 'Cloud & DevOps',
-    skills: ['Vercel', 'AWS', 'Docker', 'CI/CD', 'Edge Functions', 'Serverless'],
+    title: 'Web3 Development',
+    skills: [
+      'Solana',
+      'Web3.js',
+      'Metaplex',
+      'Jupiter API',
+      'Raydium',
+      'Smart Contracts',
+      'Token Launches',
+      'DeFi Development',
+    ],
   },
+
   {
-    title: 'Tooling',
-    skills: ['Git', 'Figma', 'Drizzle ORM', 'Prisma', 'Vitest', 'Playwright'],
+    title: 'Mobile Development',
+    skills: [
+      'React Native',
+      'Expo',
+      'Android Development',
+      'Mobile UI Design',
+      'API Integration',
+      'Push Notifications',
+    ],
+  },
+
+  {
+    title: 'Design & Branding',
+    skills: [
+      'Figma',
+      'Adobe Photoshop',
+      'Canva',
+      'Graphic Design',
+      'UI Design',
+      'UX Design',
+      'Brand Identity',
+      'Social Media Design',
+    ],
+  },
+
+  {
+    title: 'Marketing & Growth',
+    skills: [
+      'Web3 Marketing',
+      'Community Growth',
+      'Telegram Marketing',
+      'Social Media Strategy',
+      'Content Creation',
+      'Project Promotion',
+    ],
   },
 ];
 
@@ -383,17 +446,27 @@ export const techStack: string[] = [
   'Next.js',
   'React',
   'TypeScript',
+  'JavaScript',
   'Node.js',
-  'Tailwind CSS',
+  'Express.js',
+  'Python',
+  'Flask',
+  'MongoDB',
   'PostgreSQL',
-  'Redis',
-  'GraphQL',
+  'Tailwind CSS',
+  'Framer Motion',
+  'React Native',
+  'Expo',
+  'Solana',
+  'Web3.js',
+  'Metaplex',
+  'Jupiter API',
+  'Raydium',
+  'Telegram Bot API',
   'Docker',
   'AWS',
   'Vercel',
-  'Python',
-  'Three.js',
-  'Framer Motion',
+  'Figma',
 ];
 
 export function getProjectById(id: string): Project | undefined {
