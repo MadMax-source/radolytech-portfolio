@@ -13,7 +13,7 @@ export default function Page() {
     <>
       <TechBackground />
       <SiteNav />
-      <main className="relative">
+      <main className="relative z-10">
         <Hero />
         <AboutSection />
         <FeaturedProjects />

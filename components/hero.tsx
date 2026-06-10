@@ -49,9 +49,9 @@ export function Hero() {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.1 }}
-          className="mt-3 text-balance text-5xl font-semibold tracking-tight sm:text-6xl md:text-7xl"
+          className="mt-3 text-balance text-5xl font-semibold leading-[1.05] tracking-tight sm:text-6xl md:text-7xl"
         >
-          I&apos;m <span className="text-primary text-glow">RadolyTech</span>
+          I&apos;m <span className="text-gradient">RadolyTech</span>
           <br />
           building the future of the web
         </motion.h1>
