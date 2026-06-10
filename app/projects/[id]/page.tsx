@@ -52,9 +52,9 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
     <>
       <TechBackground />
 
-      <SiteNav />
+      <SiteNav variant="sub" />
 
-      <main className="relative">
+      <main className="relative z-10">
         <ProjectDetail project={project} />
       </main>
 

@@ -2,8 +2,9 @@
 
 import { useEffect, useState } from "react"
 import { motion } from "framer-motion"
-import { Menu, X, Terminal } from "lucide-react"
-import { Button } from "@/components/ui/button"
+import { Menu, X, Terminal, Home } from "lucide-react"
+import { buttonVariants } from "@/components/ui/button"
+import { cn } from "@/lib/utils"
 
 const links = [
   { label: "About", href: "#about" },
@@ -13,9 +14,11 @@ const links = [
   { label: "Contact", href: "#contact" },
 ]
 
-export function SiteNav() {
+export function SiteNav({ variant = "home" }: { variant?: "home" | "sub" }) {
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
+  const isSub = variant === "sub"
+  const logoHref = isSub ? "/" : "#top"
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24)
@@ -38,44 +41,53 @@ export function SiteNav() {
             : "border-transparent bg-transparent"
         }`}
       >
-        <a href="#top" className="flex items-center gap-2 font-mono font-semibold">
+        <a href={logoHref} className="flex items-center gap-2 font-mono font-semibold">
           <span className="flex size-8 items-center justify-center rounded-lg bg-primary/15 text-primary">
             <Terminal className="size-4" />
           </span>
           <span className="tracking-tight">
-            Radoly<span className="text-primary">Tech</span>
+            Radoly<span className="text-primary text-glow">Tech</span>
           </span>
         </a>
 
-        <div className="hidden items-center gap-1 md:flex">
-          {links.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="rounded-lg px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+        {isSub ? (
+          <a href="/" className={cn(buttonVariants({ size: "sm" }), "font-medium")}>
+            <Home className="size-4" />
+            Back home
+          </a>
+        ) : (
+          <>
+            <div className="hidden items-center gap-1 md:flex">
+              {links.map((link) => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  className="rounded-lg px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+                >
+                  {link.label}
+                </a>
+              ))}
+            </div>
+
+            <div className="hidden md:block">
+              <a href="#contact" className={cn(buttonVariants({ size: "sm" }), "font-medium")}>
+                Let&apos;s talk
+              </a>
+            </div>
+
+            <button
+              className="flex size-9 items-center justify-center rounded-lg border border-border text-foreground md:hidden"
+              onClick={() => setOpen((v) => !v)}
+              aria-label="Toggle menu"
+              aria-expanded={open}
             >
-              {link.label}
-            </a>
-          ))}
-        </div>
-
-        <div className="hidden md:block">
-          <Button asChild size="sm" className="font-medium">
-            <a href="#contact">Let&apos;s talk</a>
-          </Button>
-        </div>
-
-        <button
-          className="flex size-9 items-center justify-center rounded-lg border border-border text-foreground md:hidden"
-          onClick={() => setOpen((v) => !v)}
-          aria-label="Toggle menu"
-          aria-expanded={open}
-        >
-          {open ? <X className="size-5" /> : <Menu className="size-5" />}
-        </button>
+              {open ? <X className="size-5" /> : <Menu className="size-5" />}
+            </button>
+          </>
+        )}
       </nav>
 
-      {open && (
+      {!isSub && open && (
         <motion.div
           initial={{ opacity: 0, y: -8 }}
           animate={{ opacity: 1, y: 0 }}

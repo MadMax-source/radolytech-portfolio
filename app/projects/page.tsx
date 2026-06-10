@@ -14,8 +14,8 @@ export default function ProjectsPage() {
   return (
     <>
       <TechBackground />
-      <SiteNav />
-      <main className="relative">
+      <SiteNav variant="sub" />
+      <main className="relative z-10">
         <AllProjects />
       </main>
       <SiteFooter />

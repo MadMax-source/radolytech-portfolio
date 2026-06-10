@@ -9,7 +9,7 @@ type SectionHeadingProps = {
 export function SectionHeading({ index, title, subtitle }: SectionHeadingProps) {
   return (
     <Reveal className="mb-12 flex flex-col gap-3">
-      <span className="font-mono text-sm text-primary">{index}</span>
+      <span className="font-mono text-sm text-primary text-glow">{index}</span>
       <h2 className="text-balance text-3xl font-semibold tracking-tight sm:text-4xl">
         {title}
       </h2>

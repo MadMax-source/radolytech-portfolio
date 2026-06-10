@@ -40,7 +40,7 @@ export function Hero() {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.05 }}
-          className="font-mono text-sm text-primary"
+          className="font-mono text-sm text-primary text-glow"
         >
           {"<hello world />"}
         </motion.p>
@@ -83,14 +83,17 @@ export function Hero() {
             <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
           </a>
           <a
-            href="#contact"
+            href="/cv.pdf"
+            target="_blank"
+            rel="noreferrer"
+            download
             className={cn(
               buttonVariants({ size: "lg", variant: "outline" }),
               "h-11 px-6 text-sm font-medium",
             )}
           >
             <Download className="size-4" />
-            Get in touch
+            Download CV
           </a>
         </motion.div>
 
